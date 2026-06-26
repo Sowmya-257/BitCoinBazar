@@ -32,33 +32,8 @@ export default function Header() {
 
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      {/* Top Header Bar */}
-      <div className="header-top">
-        <div className="container">
-          <div className="header-top-info">
-            <div className="header-top-left">
-              <span className="header-top-item">
-                <strong>Address:</strong> 2550 Shaughnessy St, Port Coquitlam, BC (Unit 206)
-              </span>
-              <span className="header-top-item">
-                <strong>Phone:</strong> (778) 512 2676
-              </span>
-            </div>
-            <div className="header-top-right">
-              <span className="header-top-item">
-                <strong>Mon-Fri:</strong> By Appointment Only
-              </span>
-              <span className="header-top-item">
-                <strong>Sat:</strong> By Appointment Only
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation */}
-      <div className="container">
-        <div className="nav-wrapper">
+      <div className="nav-wrapper">
           {/* Logo */}
           <Link href="/" className="logo">
             Bitcoin <span>Bazaar</span>
@@ -77,7 +52,6 @@ export default function Header() {
               </li>
             ))}
           </ul>
-
           {/* Mobile Nav Toggle */}
           <button
             className="mobile-nav-toggle"
@@ -88,7 +62,6 @@ export default function Header() {
             {mobileMenuOpen ? "✕" : "☰"}
           </button>
         </div>
-      </div>
 
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (

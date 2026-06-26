@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import ScrollReveal from "@/components/ScrollReveal";
+import SpotlightCard from "@/components/SpotlightCard";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -75,26 +77,24 @@ export default function Contact() {
   return (
     <div>
       {/* Contact Grid */}
-      <section className="section" style={{ padding: "160px 0 80px" }}>
+      <section className="section" style={{ padding: "120px 0 80px" }}>
         <div className="container">
           
-          <div className="section-header" style={{ marginBottom: "50px" }}>
+          <ScrollReveal variant="fade-up" className="section-header" style={{ marginBottom: "50px" }}>
             <span className="tag">GET IN TOUCH</span>
-            <h2>Contact <span>Us</span></h2>
-          </div>
+            <h2>Secure Desk Booking</h2>
+          </ScrollReveal>
 
           <div className="contact-grid">
             
             {/* Contact Details & Info */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+            <ScrollReveal variant="slide-left" style={{ display: "flex", flexDirection: "column", gap: "30px", height: "100%" }}>
               <div>
-                <h3 style={{ fontSize: "1.8rem", fontWeight: "800", marginBottom: "16px" }}>
+                <h3 style={{ fontSize: "1.8rem", fontWeight: "900", marginBottom: "16px", color: "var(--text-primary)" }}>
                   Visit Our Desk
                 </h3>
-                <p style={{ color: "var(--text-muted)", lineHeight: "1.7" }}>
-                  We operate in Port Coquitlam, BC. To ensure maximum security, privacy, and dedicated service, 
-                  all walk-ins are processed **by appointment only**. Please schedule your visit using the form 
-                  or contact us directly via phone or messaging.
+                <p style={{ color: "var(--text-muted)", lineHeight: "1.8", fontSize: "0.98rem" }}>
+                  We operate a private physical trade desk in Port Coquitlam, BC. To ensure maximum confidentiality, security, and zero waiting queues, all visits are scheduled **by appointment only**.
                 </p>
               </div>
 
@@ -144,123 +144,125 @@ export default function Contact() {
               </div>
 
               {/* Map Embed */}
-              <div style={{ borderRadius: "12px", overflow: "hidden", border: "1px solid var(--border-glass)", height: "250px" }}>
+              <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--border-glass)", flexGrow: 1, minHeight: "380px", boxShadow: "var(--shadow-md)" }}>
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2603.7712816860503!2d-122.78164170000001!3d49.2617809!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x548678ac84ee6af9%3A0x3efb7f1fd0a0be6c!2s2550%20Shaughnessy%20St%2C%20Port%20Coquitlam%2C%20BC%20V3C%203G2!5e0!3m2!1sen!2sca!4v1683667438722!5m2!1sen!2sca" 
                   width="100%" 
                   height="100%" 
-                  style={{ border: 0 }} 
+                  style={{ border: 0, filter: "grayscale(1) contrast(1.2) brightness(1.2)" }} 
                   allowFullScreen={false} 
                   loading="lazy" 
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Bitcoin Bazaar Port Coquitlam Office Map"
                 ></iframe>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Secure Appointment Booking Form */}
-            <div className="card">
-              <h3 style={{ fontSize: "1.5rem", fontWeight: "800", marginBottom: "24px" }}>
-                Request Appointment / Info
-              </h3>
+            <ScrollReveal variant="slide-right">
+              <SpotlightCard className="calculator-card" style={{ width: "100%", maxWidth: "100%", padding: "40px" }}>
+                <h3 style={{ fontSize: "1.6rem", fontWeight: "900", marginBottom: "28px", color: "var(--text-primary)" }}>
+                  Book Appointment / Quote
+                </h3>
 
-              <form onSubmit={handleSubmit} className="contact-form">
-                <div className="form-group">
-                  <label htmlFor="name">Full Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="form-control"
-                    placeholder="Enter your name"
-                    required
-                  />
-                </div>
-
-                <div className="form-group font-body">
-                  <label htmlFor="email">Email Address</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="form-control"
-                    placeholder="name@domain.com"
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="phone">Phone Number</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="form-control"
-                    placeholder="(XXX) XXX-XXXX"
-                    required
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="subject">Subject / Transaction Type</label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="form-control"
-                    style={{ backgroundColor: "var(--bg-primary)", cursor: "pointer" }}
-                  >
-                    <option value="Buying Bitcoin">Buying Cryptocurrency</option>
-                    <option value="Selling Bitcoin">Selling Cryptocurrency</option>
-                    <option value="Mining Consult">Mining Consultations</option>
-                    <option value="Other">Other Inquiry</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="message">Message & Preferred Time</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="form-control"
-                    placeholder="Describe your trade size/preferred appointment date & time..."
-                    required
-                  />
-                </div>
-
-                {status.message && (
-                  <div style={{
-                    padding: "12px 16px",
-                    borderRadius: "6px",
-                    fontSize: "0.9rem",
-                    border: "1px solid",
-                    borderColor: status.type === "success" ? "rgba(16, 185, 129, 0.2)" : "rgba(239, 68, 68, 0.2)",
-                    background: status.type === "success" ? "rgba(16, 185, 129, 0.03)" : "rgba(239, 68, 68, 0.03)",
-                    color: status.type === "success" ? "var(--color-secondary)" : "var(--color-danger)"
-                  }}>
-                    {status.message}
+                <form onSubmit={handleSubmit} className="contact-form">
+                  <div className="form-group">
+                    <label htmlFor="name">Full Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="form-control"
+                      placeholder="Enter your name"
+                      required
+                    />
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn btn-primary"
-                  style={{ width: "100%" }}
-                >
-                  {loading ? "Sending..." : "Submit Secure Request"}
-                </button>
-              </form>
-            </div>
+                  <div className="form-group font-body">
+                    <label htmlFor="email">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="form-control"
+                      placeholder="name@domain.com"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="phone">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="form-control"
+                      placeholder="(XXX) XXX-XXXX"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject">Subject / Transaction Type</label>
+                    <select
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      className="form-control"
+                      style={{ backgroundColor: "var(--bg-secondary)", cursor: "pointer" }}
+                    >
+                      <option value="Buying Bitcoin">Buying Cryptocurrency</option>
+                      <option value="Selling Bitcoin">Selling Cryptocurrency</option>
+                      <option value="Mining Consult">Mining Consultations</option>
+                      <option value="Other">Other Inquiry</option>
+                    </select>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Message & Preferred Time</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      className="form-control"
+                      placeholder="Describe your trade size/preferred appointment date & time..."
+                      required
+                    />
+                  </div>
+
+                  {status.message && (
+                    <div style={{
+                      padding: "12px 16px",
+                      borderRadius: "8px",
+                      fontSize: "0.9rem",
+                      border: "1px solid",
+                      borderColor: status.type === "success" ? "rgba(16, 185, 129, 0.2)" : "rgba(239, 68, 68, 0.2)",
+                      background: status.type === "success" ? "rgba(16, 185, 129, 0.03)" : "rgba(239, 68, 68, 0.03)",
+                      color: status.type === "success" ? "var(--color-secondary)" : "var(--color-danger)"
+                    }}>
+                      {status.message}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="btn btn-primary"
+                    style={{ width: "100%", padding: "14px 20px" }}
+                  >
+                    {loading ? "Sending Request..." : "Submit Secure Request"}
+                  </button>
+                </form>
+              </SpotlightCard>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -272,11 +274,12 @@ export default function Contact() {
 const iconWrapperStyles: React.CSSProperties = {
   width: "48px",
   height: "48px",
-  borderRadius: "10px",
+  borderRadius: "50%",
   background: "rgba(255, 255, 255, 0.02)",
   border: "1px solid var(--border-glass)",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  fontSize: "1.3rem",
+  fontSize: "1.2rem",
+  color: "var(--color-primary)",
 };

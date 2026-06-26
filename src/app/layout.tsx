@@ -3,6 +3,9 @@ import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BackgroundParticles from "@/components/BackgroundParticles";
+import GridBackground from "@/components/GridBackground";
+import CursorGlow from "@/components/CursorGlow";
 
 const inter = Inter({
   variable: "--font-body-next",
@@ -30,6 +33,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <body>
+        <BackgroundParticles />
+        <GridBackground />
+        <CursorGlow />
         <Header />
         {children}
         <Footer />
@@ -37,3 +43,4 @@ export default function RootLayout({
     </html>
   );
 }
+
