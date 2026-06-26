@@ -105,6 +105,10 @@ export default function Home() {
     <div>
       {/* Hero Section */}
       <section className="hero">
+        {/* Floating gradient glow blobs */}
+        <div className="glow-blob glow-blob-orange" style={{ top: "-10%", right: "-10%", opacity: 0.18, width: "500px", height: "500px" }}></div>
+        <div className="glow-blob glow-blob-green" style={{ bottom: "-10%", left: "-10%", opacity: 0.12, width: "400px", height: "400px" }}></div>
+
         <div className="container">
           <div className="hero-grid">
             <ScrollReveal variant="slide-left" className="hero-content">
@@ -118,10 +122,10 @@ export default function Home() {
                 <br /> To Trade 
                 <span className="hero-rotating-word-container">
                   <span className="hero-rotating-word">
-                    <span>Bitcoin</span>
-                    <span>Ethereum</span>
-                    <span>USDT</span>
-                    <span>Litecoin</span>
+                    <span className="word-btc">Bitcoin</span>
+                    <span className="word-eth">Ethereum</span>
+                    <span className="word-usdt">USDT</span>
+                    <span className="word-ltc">Litecoin</span>
                   </span>
                 </span>
               </h1>

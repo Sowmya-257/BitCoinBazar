@@ -407,12 +407,14 @@ a:hover {
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
   gap: 64px;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content h1 {
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  margin-bottom: 28px;
-  line-height: 1.05;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin-bottom: 20px;
+  line-height: 1.2;
 }
 
 .hero-content h1 span {
@@ -436,7 +438,7 @@ a:hover {
 
 /* --- Calculator Premium Widget --- */
 .calculator-card {
-  max-width: 440px;
+  max-width: 380px;
   width: 100%;
   margin: 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -908,6 +910,11 @@ textarea.form-control {
 
 @media (max-width: 768px) {
   h1 { font-size: 3rem; }
+  .hero-content h1 {
+    font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
   h2 { font-size: 2rem; }
   .nav-menu {
     display: none; /* Hidden on mobile */
@@ -1460,6 +1467,7 @@ textarea.form-control {
   display: inline-block;
   position: relative;
   height: 1.25em;
+  min-width: 5.2em;
   vertical-align: bottom;
   overflow: hidden;
   margin-left: 0.2em;
@@ -1480,6 +1488,34 @@ textarea.form-control {
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.word-btc {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 25px rgba(245, 158, 11, 0.15);
+}
+
+.word-eth {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 25px rgba(167, 139, 250, 0.15);
+}
+
+.word-usdt {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+}
+
+.word-ltc {
+  background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 25px rgba(148, 163, 184, 0.15);
 }
 
 @keyframes slideWord {

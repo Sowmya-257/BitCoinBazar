@@ -129,16 +129,16 @@ export default function Calculator() {
 
   if (loading) {
     return (
-      <div className="card calculator-card flex-center" style={{ minHeight: "350px", background: "rgba(10, 15, 30, 0.2)" }}>
-        <p style={{ color: "var(--color-primary)", fontWeight: "bold" }}>Loading spot rates...</p>
+      <div className="card calculator-card flex-center" style={{ minHeight: "280px", background: "rgba(10, 15, 30, 0.2)" }}>
+        <p style={{ color: "var(--color-primary)", fontWeight: "bold", fontSize: "0.9rem" }}>Loading spot rates...</p>
       </div>
     );
   }
 
   if (error || !rates) {
     return (
-      <div className="card calculator-card flex-center" style={{ minHeight: "350px", textAlign: "center", background: "rgba(10, 15, 30, 0.2)" }}>
-        <p style={{ color: "var(--color-danger)", fontWeight: "bold" }}>Failed to load rates.<br />Please try again later.</p>
+      <div className="card calculator-card flex-center" style={{ minHeight: "280px", textAlign: "center", background: "rgba(10, 15, 30, 0.2)" }}>
+        <p style={{ color: "var(--color-danger)", fontWeight: "bold", fontSize: "0.9rem" }}>Failed to load rates.<br />Please try again later.</p>
       </div>
     );
   }
@@ -152,9 +152,9 @@ export default function Calculator() {
   ];
 
   return (
-    <SpotlightCard className="calculator-card" style={{ padding: "28px" }}>
+    <SpotlightCard className="calculator-card" style={{ padding: "20px" }}>
       {/* Tab select: Buy / Sell */}
-      <div style={{ display: "flex", background: "rgba(2, 4, 10, 0.5)", borderRadius: "30px", padding: "4px", marginBottom: "24px" }}>
+      <div style={{ display: "flex", background: "rgba(2, 4, 10, 0.5)", borderRadius: "30px", padding: "4px", marginBottom: "16px" }}>
         <button
           onClick={() => {
             setIsBuyMode(true);
@@ -166,11 +166,11 @@ export default function Calculator() {
             color: isBuyMode ? "#02040a" : "var(--text-muted)",
             border: "none",
             borderRadius: "20px",
-            padding: "8px 16px",
+            padding: "6px 12px",
             fontWeight: "700",
             cursor: "pointer",
             transition: "all 0.3s ease",
-            fontSize: "0.85rem",
+            fontSize: "0.8rem",
             textTransform: "uppercase",
             letterSpacing: "0.05em"
           }}
@@ -188,11 +188,11 @@ export default function Calculator() {
             color: !isBuyMode ? "#02040a" : "var(--text-muted)",
             border: "none",
             borderRadius: "20px",
-            padding: "8px 16px",
+            padding: "6px 12px",
             fontWeight: "700",
             cursor: "pointer",
             transition: "all 0.3s ease",
-            fontSize: "0.85rem",
+            fontSize: "0.8rem",
             textTransform: "uppercase",
             letterSpacing: "0.05em"
           }}
@@ -202,8 +202,8 @@ export default function Calculator() {
       </div>
 
       {/* Input 1: BTC amount */}
-      <div style={{ background: "rgba(2, 4, 10, 0.4)", border: "1px solid var(--border-glass)", borderRadius: "16px", padding: "16px" }}>
-        <label style={{ display: "block", fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "8px" }}>
+      <div style={{ background: "rgba(2, 4, 10, 0.4)", border: "1px solid var(--border-glass)", borderRadius: "14px", padding: "12px 14px" }}>
+        <label style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "4px" }}>
           {isBuyMode ? "You Receive" : "You Send"}
         </label>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -217,25 +217,25 @@ export default function Calculator() {
               border: "none",
               outline: "none",
               color: "var(--text-primary)",
-              fontSize: "1.6rem",
+              fontSize: "1.3rem",
               fontWeight: "800",
               width: "70%"
             }}
           />
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "rgba(255, 255, 255, 0.03)", border: "1px solid var(--border-glass)", borderRadius: "20px", padding: "6px 12px" }}>
-            <span style={{ fontSize: "1.2rem" }}>🪙</span>
-            <span style={{ fontWeight: "700", fontSize: "0.9rem" }}>BTC</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", background: "rgba(255, 255, 255, 0.03)", border: "1px solid var(--border-glass)", borderRadius: "20px", padding: "4px 10px" }}>
+            <span style={{ fontSize: "1rem" }}>🪙</span>
+            <span style={{ fontWeight: "700", fontSize: "0.85rem" }}>BTC</span>
           </div>
         </div>
       </div>
 
       {/* Switch arrow divider */}
-      <div style={{ display: "flex", justifyContent: "center", margin: "-12px 0", position: "relative", zIndex: 3 }}>
+      <div style={{ display: "flex", justifyContent: "center", margin: "-10px 0", position: "relative", zIndex: 3 }}>
         <button
           onClick={toggleBuyMode}
           style={{
-            width: "36px",
-            height: "36px",
+            width: "30px",
+            height: "30px",
             borderRadius: "50%",
             background: "rgba(10, 15, 30, 0.9)",
             border: "1px solid var(--border-glass)",
@@ -245,7 +245,8 @@ export default function Calculator() {
             justifyContent: "center",
             cursor: "pointer",
             boxShadow: "var(--shadow-sm)",
-            transition: "all 0.3s ease"
+            transition: "all 0.3s ease",
+            fontSize: "0.9rem"
           }}
         >
           ⇅
@@ -253,8 +254,8 @@ export default function Calculator() {
       </div>
 
       {/* Input 2: Fiat amount */}
-      <div style={{ background: "rgba(2, 4, 10, 0.4)", border: "1px solid var(--border-glass)", borderRadius: "16px", padding: "16px", marginTop: "4px" }}>
-        <label style={{ display: "block", fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "8px" }}>
+      <div style={{ background: "rgba(2, 4, 10, 0.4)", border: "1px solid var(--border-glass)", borderRadius: "14px", padding: "12px 14px", marginTop: "4px" }}>
+        <label style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "4px" }}>
           {isBuyMode ? "You Pay" : "You Receive"}
         </label>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -268,7 +269,7 @@ export default function Calculator() {
               border: "none",
               outline: "none",
               color: "var(--text-primary)",
-              fontSize: "1.6rem",
+              fontSize: "1.3rem",
               fontWeight: "800",
               width: "60%"
             }}
@@ -281,10 +282,10 @@ export default function Calculator() {
               color: "var(--text-primary)",
               border: "1px solid var(--border-glass)",
               borderRadius: "20px",
-              padding: "6px 12px",
+              padding: "4px 10px",
               fontWeight: "700",
               cursor: "pointer",
-              fontSize: "0.9rem"
+              fontSize: "0.85rem"
             }}
           >
             {sortedCurrencies.map((cur) => (
@@ -303,12 +304,12 @@ export default function Calculator() {
           style={{ 
             color: isBuyMode ? "var(--color-primary)" : "var(--color-secondary)",
             background: "rgba(2, 4, 10, 0.3)",
-            marginTop: "20px",
+            marginTop: "14px",
             textAlign: "center",
-            padding: "10px",
-            borderRadius: "12px",
+            padding: "8px",
+            borderRadius: "10px",
             border: "1px solid var(--border-glass)",
-            fontSize: "0.85rem",
+            fontSize: "0.75rem",
             fontWeight: "600",
             transition: "all 0.3s ease" 
           }}
@@ -323,8 +324,8 @@ export default function Calculator() {
         className="btn btn-primary" 
         style={{ 
           width: "100%", 
-          padding: "14px 20px", 
-          marginTop: "20px",
+          padding: "10px 16px", 
+          marginTop: "14px",
           background: isBuyMode ? "linear-gradient(135deg, var(--color-primary), #d97706)" : "linear-gradient(135deg, var(--color-secondary), #047857)",
           boxShadow: isBuyMode ? "0 4px 15px rgba(245, 158, 11, 0.2)" : "0 4px 15px rgba(16, 185, 129, 0.2)"
         }}
