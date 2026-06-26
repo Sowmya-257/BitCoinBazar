@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Calculator from "@/components/Calculator";
+import WalkInDeskCard from "@/components/WalkInDeskCard";
 import ScrollReveal from "@/components/ScrollReveal";
 import SpotlightCard from "@/components/SpotlightCard";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import CryptoTicker from "@/components/CryptoTicker";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<"mission" | "advantages" | "promise">("mission");
@@ -110,14 +109,14 @@ export default function Home() {
         <div className="glow-blob glow-blob-green" style={{ bottom: "-10%", left: "-10%", opacity: 0.12, width: "400px", height: "400px" }}></div>
 
         <div className="container">
-          <div className="hero-grid">
-            <ScrollReveal variant="slide-left" className="hero-content">
+          <div className="hero-centered-container">
+            <ScrollReveal variant="fade-up" className="hero-content" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
               <div className="hero-badge-wrapper">
                 <span className="hero-badge">
                   <span className="badge-pulse"></span> PORT COQUITLAM TRADE DESK LIVE
                 </span>
               </div>
-              <h1>
+              <h1 style={{ textAlign: "center" }}>
                 <span>Secure</span> and Easy Way
                 <br /> To Trade 
                 <span className="hero-rotating-word-container">
@@ -129,11 +128,11 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p>
+              <p style={{ margin: "0 auto 40px", textAlign: "center" }}>
                 Bitcoin Bazaar is British Columbia's premier physical cryptocurrency trade counter. 
                 Skip online slippage, avoid security risks, and execute private trades in person with absolute confidence.
               </p>
-              <div className="hero-cta">
+              <div className="hero-cta" style={{ justifyContent: "center" }}>
                 <Link href="/contact" className="btn btn-primary">
                   Book Appointment
                 </Link>
@@ -142,15 +141,11 @@ export default function Home() {
                 </Link>
               </div>
             </ScrollReveal>
-            <ScrollReveal variant="slide-right">
-              <Calculator />
-            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* Crypto price ticker */}
-      <CryptoTicker />
+
 
       {/* Trust Stats Section */}
       <section className="section" style={{ padding: "60px 0 20px" }}>
@@ -242,7 +237,12 @@ export default function Home() {
 
         <div className="container">
           <ScrollReveal variant="fade-up">
-            <div className="hero-grid" style={{ alignItems: "stretch", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+            {/* Centered header above the photo and content section */}
+            <div className="section-header" style={{ marginBottom: "32px", textAlign: "center" }}>
+              <span className="tag">WHO WE ARE</span>
+            </div>
+
+            <div className="about-grid-container" style={{ alignItems: "stretch" }}>
               {/* Left side: Premium Image Wrapper */}
               <div className="about-image-wrapper">
                 <img src="/images/about-us.png" alt="About Us" />
@@ -256,20 +256,17 @@ export default function Home() {
               </div>
 
               {/* Right side content */}
-              <div>
-                <span className="section-header" style={{ textAlign: "left", margin: 0 }}>
-                  <span className="tag">WHO WE ARE</span>
-                </span>
-                <h2 className="trendy-left-heading" style={{ marginTop: "12px", marginBottom: "20px" }}>
+              <div className="about-content-wrapper">
+                <h2 className="trendy-left-heading" style={{ marginTop: 0, marginBottom: "16px" }}>
                   Bitcoin Bazaar
                 </h2>
-                <p style={{ fontSize: "1.05rem", lineHeight: "1.7", marginBottom: "24px" }}>
+                <p style={{ fontSize: "1rem", lineHeight: "1.6", marginBottom: "16px" }}>
                   We are a team of certified OTC market dealers serving BC's cryptocurrency community. 
                   By operating physical swap locations, we bridge the gap between bank currencies and digital assets, ensuring transactions remain local and compliant.
                 </p>
 
                 {/* Segmented Tabs Area */}
-                <div className="tabs-container">
+                <div className="tabs-container" style={{ marginBottom: 0 }}>
                   <div className="segmented-tabs">
                     <button 
                       type="button" 
@@ -295,25 +292,25 @@ export default function Home() {
                   </div>
 
                   <div className="tab-content-card">
-                    <h4 style={{ fontSize: "1.1rem", color: "var(--color-primary)", marginBottom: "8px", fontWeight: "700" }}>
+                    <h4 style={{ fontSize: "1.05rem", color: "var(--color-primary)", marginBottom: "6px", fontWeight: "700" }}>
                       {tabContents[activeTab].title}
                     </h4>
-                    <p>{tabContents[activeTab].text}</p>
+                    <p style={{ fontSize: "0.9rem", lineHeight: "1.6", margin: 0 }}>{tabContents[activeTab].text}</p>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                {/* Pills row for quick trust facts */}
-                <div className="trendy-pills-container" style={{ marginBottom: "24px" }}>
-                  <div className="trendy-pill">
-                    <span className="dot"></span> SECURE TRANSACTIONS
-                  </div>
-                  <div className="trendy-pill">
-                    <span className="dot"></span> TRUSTED RATES
-                  </div>
-                  <div className="trendy-pill">
-                    <span className="dot"></span> NO HIDDEN CHARGES
-                  </div>
-                </div>
+            {/* Pills row for quick trust facts centered below the grid */}
+            <div className="trendy-pills-container" style={{ display: "flex", justifyContent: "center", gap: "16px", marginTop: "36px", marginBottom: 0 }}>
+              <div className="trendy-pill">
+                <span className="dot"></span> SECURE TRANSACTIONS
+              </div>
+              <div className="trendy-pill">
+                <span className="dot"></span> TRUSTED RATES
+              </div>
+              <div className="trendy-pill">
+                <span className="dot"></span> NO HIDDEN CHARGES
               </div>
             </div>
           </ScrollReveal>
